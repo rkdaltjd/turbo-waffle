@@ -1,0 +1,520 @@
+/* 디자인 시스템 변수 정의 */
+:root {
+  --bg-color-start: #FAF6F0;
+  --bg-color-end: #F5EDE3;
+  --card-bg: #FFFDFB;
+  --primary: #E8A0A2;
+  --primary-hover: #DB8B8D;
+  --primary-light: #FCEAEA;
+  --text-main: #4A3E3D;
+  --text-muted: #9E8E8D;
+  --border-color: #F0E5D8;
+  --shadow-color: rgba(74, 62, 61, 0.05);
+  --focus-glow: rgba(232, 160, 162, 0.25);
+  
+  --font-sans: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 기본 리셋 및 전역 스타일 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(135deg, var(--bg-color-start) 0%, var(--bg-color-end) 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* 헤더 영역 */
+.app-header {
+  text-align: center;
+}
+
+.app-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+  margin-bottom: 0.35rem;
+  position: relative;
+}
+
+.app-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* 메인 할 일 카드 */
+.todo-card {
+  background-color: var(--card-bg);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 16px 40px -8px var(--shadow-color);
+  border: 1px solid rgba(240, 229, 216, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* 입력 폼 영역 */
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.input-group input {
+  width: 100%;
+  height: 48px;
+  padding: 0 1.25rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: #FAF7F4;
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.input-group input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.input-group input:focus {
+  border-color: var(--primary);
+  background-color: var(--card-bg);
+  box-shadow: 0 0 0 4px var(--focus-glow);
+}
+
+/* 입력 옵션 그룹 (카테고리, 날짜, 버튼) */
+.options-group {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.select-wrapper,
+.date-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+.custom-select,
+.custom-date-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 0.75rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  background-color: #FAF7F4;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.custom-select:focus,
+.custom-date-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus-glow);
+}
+
+.btn-add {
+  height: 44px;
+  padding: 0 1.5rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: white;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 12px rgba(232, 160, 162, 0.2);
+}
+
+.btn-add:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(232, 160, 162, 0.35);
+}
+
+.btn-add:active {
+  transform: translateY(0);
+}
+
+/* 유효성 검사 경고 피드백 */
+.form-feedback {
+  font-size: 0.8rem;
+  color: #D67274;
+  font-weight: 500;
+  margin-top: -0.5rem;
+  padding-left: 0.25rem;
+  display: none;
+  animation: shake 0.4s ease;
+}
+
+.input-error {
+  animation: shake 0.4s ease;
+  border-color: #E8A0A2 !important;
+  box-shadow: 0 0 0 3px rgba(214, 114, 116, 0.15) !important;
+}
+
+/* 필터 버튼 영역 */
+.todo-filters {
+  display: flex;
+  gap: 0.35rem;
+  border-bottom: 1.5px solid var(--border-color);
+  padding-bottom: 0.75rem;
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  padding: 0.35rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.filter-btn:hover {
+  color: var(--text-main);
+  background-color: #FAF7F4;
+}
+
+.filter-btn.active {
+  color: var(--text-main);
+  background-color: var(--primary-light);
+  font-weight: 600;
+}
+
+/* 할 일 리스트 영역 */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+/* 스크롤바 커스텀 */
+.todo-list::-webkit-scrollbar {
+  width: 4px;
+}
+.todo-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.todo-list::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 4px;
+}
+
+/* 개별 할 일 아이템 */
+.todo-item {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  background-color: var(--card-bg);
+  border: 1.5px solid var(--border-color);
+  border-radius: 16px;
+  gap: 0.75rem;
+  transition: var(--transition-smooth);
+  animation: slideIn 0.3s ease-out;
+}
+
+.todo-item:hover {
+  border-color: var(--primary);
+  background-color: #FAFDFB;
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+/* 커스텀 체크박스 */
+.todo-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.todo-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition-smooth);
+  background-color: var(--card-bg);
+}
+
+.todo-checkbox:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* 체크 아이콘 그리기 */
+.todo-checkbox::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 3px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.todo-checkbox:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* 할 일 텍스트 및 레이블 */
+.todo-text-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0; /* 글자 생략 방지 및 크기 보정 */
+}
+
+.todo-category-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  background-color: var(--primary-light);
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.todo-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: var(--transition-smooth);
+}
+
+/* 완료 상태 스타일 */
+.todo-item.completed {
+  background-color: #FAF7F4;
+  border-color: #EFE6DC;
+  opacity: 0.65;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.todo-item.completed .todo-category-badge {
+  background-color: #EFE6DC;
+  color: var(--text-muted);
+}
+
+/* 마감 날짜 배지 */
+.todo-date-badge {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background-color: #FAF7F4;
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+}
+
+.todo-date-badge.overdue {
+  color: #D67274;
+  background-color: #FFF2F2;
+  border-color: #FADEDF;
+  font-weight: 500;
+}
+
+/* 삭제 버튼 */
+.btn-delete {
+  background: none;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  flex-shrink: 0;
+}
+
+.btn-delete:hover {
+  background-color: var(--primary-light);
+  color: var(--primary-hover);
+}
+
+.btn-delete svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 하단 푸터 영역 */
+.todo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.pending-count {
+  color: var(--text-muted);
+}
+
+.pending-count strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.clear-completed-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.clear-completed-btn:hover {
+  color: #D67274;
+  background-color: #FFF2F2;
+}
+
+/* 하단 앱 크레딧 */
+.app-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* 애니메이션 및 키프레임 효과 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* ==========================================
+   반응형 스타일 (Mobile Responsive)
+   ========================================== */
+@media (max-width: 480px) {
+  body {
+    padding: 1rem;
+  }
+
+  .app-container {
+    gap: 1.25rem;
+  }
+
+  .todo-card {
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .app-title {
+    font-size: 1.75rem;
+  }
+
+  .options-group {
+    flex-wrap: wrap; /* 모바일에서 여러 열로 내려가도록 분할 */
+    gap: 0.5rem;
+  }
+
+  .select-wrapper {
+    flex: 1 1 calc(50% - 0.25rem); /* 너비 50%씩 차지 */
+  }
+
+  .date-wrapper {
+    flex: 1 1 calc(50% - 0.25rem);
+  }
+
+  .btn-add {
+    width: 100%; /* 버튼이 아래로 와서 100% 채움 */
+    flex: 1 1 100%;
+    margin-top: 0.25rem;
+  }
+
+  .todo-item {
+    padding: 0.75rem;
+  }
+
+  .todo-text {
+    font-size: 0.88rem;
+  }
+}
